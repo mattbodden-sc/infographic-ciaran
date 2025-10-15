@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scurri Workshop Facilitation Playbook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart-node {
+            border: 2px solid;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            border-radius: 0.5rem;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .flowchart-decision {
+            transform: rotate(45deg);
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto;
+        }
+        .flowchart-decision span {
+            transform: rotate(-45deg);
+            display: block;
+            max-width: 120px;
+        }
+        .flowchart-line {
+            position: absolute;
+            background-color: #6699ff;
+            z-index: -1;
+        }
+        .flowchart-line.vertical {
+            width: 3px;
+        }
+        .flowchart-line.horizontal {
+            height: 3px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Color Palette: Brilliant Blues (#0044cc, #0055ff, #3377ff, #6699ff, #99bbff, #ccddff) -->
+
+    <header class="bg-[#0044cc] text-white p-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-black tracking-tight">The Scurri Workshop Facilitation Playbook</h1>
+        <p class="mt-4 text-lg md:text-xl text-[#ccddff] max-w-3xl mx-auto">Moving from improvisation to impact with a structured, confident approach to collaboration.</p>
+    </header>
+
+    <main class="p-4 md:p-8">
+
+        <!-- Section 1: The Challenge -->
+        <section class="max-w-6xl mx-auto mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#0044cc] mb-4">The Challenge: Why Workshops Waver</h2>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mb-8">
+                Our consultative approach demands effective workshops, but inconsistencies in planning, facilitation, and follow-up hinder our ability to consistently deliver value. This leads to a feeling of "winging it" and missed opportunities.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-6xl font-black text-[#0055ff]">65%</p>
+                    <p class="mt-2 font-semibold text-gray-700">Lack Confidence</p>
+                    <p class="text-sm text-gray-500">Due to insufficient preparation time and lack of a repeatable process.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-6xl font-black text-[#0055ff]">No</p>
+                    <p class="mt-2 font-semibold text-gray-700">Consistent Frameworks</p>
+                    <p class="text-sm text-gray-500">Teams use mixed, unstructured approaches, leading to varied outcomes.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-6xl font-black text-[#0055ff]">48H</p>
+                    <p class="mt-2 font-semibold text-gray-700">Follow-Up Lag</p>
+                    <p class="text-sm text-gray-500">Action items are often unclear or momentum is lost post-workshop.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Two Gaps -->
+        <section class="max-w-6xl mx-auto mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#0044cc] mb-4">A Tale of Two Gaps</h2>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mb-8">
+                To solve this, we must distinguish between what L&D training can directly influence and the broader environmental factors we need to navigate as an organization.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#3377ff]">
+                    <h3 class="text-xl font-bold mb-4">L&D-Influenced Gaps (Knowledge & Skill)</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Lack of Structured Frameworks & Playbooks</li>
+                        <li>Low Confidence in Core Facilitation Skills</li>
+                        <li>Ineffective Preparation & Planning Habits</li>
+                        <li>Inconsistent Follow-up & Accountability</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-gray-400">
+                    <h3 class="text-xl font-bold mb-4">Environmental Factors (Culture & Capacity)</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Lack of Protected Time for Prep & Follow-Up</li>
+                        <li>Complex Audience Dynamics (Hybrid, Enterprise)</li>
+                        <li>Misaligned Inter-Departmental Hand-offs</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Four Modules -->
+        <section class="max-w-6xl mx-auto mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#0044cc] mb-4">The Solution: A Four-Module Flightplan</h2>
+             <p class="text-center max-w-3xl mx-auto text-gray-600 mb-12">
+                Our training is designed as a clear journey, building foundational skills and habits at each stage to ensure successful workshop outcomes from start to finish.
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-4">
+                <div class="flex flex-col items-center text-center">
+                    <div class="bg-[#ccddff] text-[#0044cc] rounded-full w-24 h-24 flex items-center justify-center text-4xl font-bold">1</div>
+                    <h4 class="font-bold mt-2">Plan & Prep</h4>
+                    <p class="text-sm max-w-xs text-gray-600">The Pre-Workshop Playbook</p>
+                </div>
+                <div class="text-2xl text-[#6699ff] font-bold mx-4 hidden md:block">&rarr;</div>
+                <div class="text-2xl text-[#6699ff] font-bold my-4 md:hidden">&darr;</div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="bg-[#99bbff] text-[#0044cc] rounded-full w-24 h-24 flex items-center justify-center text-4xl font-bold">2</div>
+                    <h4 class="font-bold mt-2">Tools & Frameworks</h4>
+                    <p class="text-sm max-w-xs text-gray-600">Miro Mastery & Methodologies</p>
+                </div>
+                <div class="text-2xl text-[#6699ff] font-bold mx-4 hidden md:block">&rarr;</div>
+                <div class="text-2xl text-[#6699ff] font-bold my-4 md:hidden">&darr;</div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="bg-[#6699ff] text-white rounded-full w-24 h-24 flex items-center justify-center text-4xl font-bold">3</div>
+                    <h4 class="font-bold mt-2">Core Facilitation Skills</h4>
+                    <p class="text-sm max-w-xs text-gray-600">Engagement & Control</p>
+                </div>
+                <div class="text-2xl text-[#6699ff] font-bold mx-4 hidden md:block">&rarr;</div>
+                <div class="text-2xl text-[#6699ff] font-bold my-4 md:hidden">&darr;</div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="bg-[#3377ff] text-white rounded-full w-24 h-24 flex items-center justify-center text-4xl font-bold">4</div>
+                    <h4 class="font-bold mt-2">Post-Workshop Protocol</h4>
+                    <p class="text-sm max-w-xs text-gray-600">Accountability & Momentum</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Workshop Selector -->
+        <section class="max-w-6xl mx-auto mb-16 p-6 bg-white rounded-lg shadow-lg">
+            <h2 class="text-3xl font-bold text-center text-[#0044cc] mb-4">Your First Tool: The Workshop Selector</h2>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mb-12">
+                Choosing the right format is the first step to success. Use this decision tree to select the optimal workshop methodology for your audience and objective.
+            </p>
+            <div class="space-y-8">
+                <div class="flowchart-node border-[#0044cc] bg-[#ccddff] text-[#0044cc] w-2/3 mx-auto font-bold">START: What is the PRIMARY AUDIENCE?</div>
+                <div class="flex justify-center"><div class="w-1 h-8 bg-[#6699ff]"></div></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                    <!-- Internal Track -->
+                    <div class="p-4 border-2 border-dashed border-[#6699ff] rounded-lg">
+                        <h3 class="text-xl font-bold text-center mb-4">➡️ Internal Scurri Team</h3>
+                        <div class="flowchart-node border-[#3377ff] bg-blue-100 text-blue-800">Q1: Primary Objective?</div>
+                        <div class="flex justify-center"><div class="w-1 h-8 bg-[#6699ff]"></div></div>
+                        <div class="flowchart-node border-[#3377ff] bg-blue-100 text-blue-800">Generate NEW Ideas?</div>
+                        <div class="flex justify-center"><div class="w-1 h-8 bg-[#6699ff]"></div></div>
+                        <div class="grid grid-cols-2 gap-4 text-center text-sm">
+                            <div><p class="font-bold mb-2">High Fluidity</p><div class="flowchart-node border-[#0055ff] bg-blue-200">IDEATION WORKSHOP</div></div>
+                            <div><p class="font-bold mb-2">High Structure</p><div class="flowchart-node border-[#0055ff] bg-blue-200">DECISION WORKSHOP</div></div>
+                        </div>
+                    </div>
+                    <!-- External Track -->
+                    <div class="p-4 border-2 border-dashed border-gray-400 rounded-lg">
+                        <h3 class="text-xl font-bold text-center mb-4">➡️ External Customer/Prospect</h3>
+                        <div class="flowchart-node border-gray-500 bg-gray-100 text-gray-800">Q4: Primary Objective?</div>
+                        <div class="flex justify-center"><div class="w-1 h-8 bg-gray-400"></div></div>
+                        <div class="flowchart-node border-gray-500 bg-gray-100 text-gray-800">Uncover Needs/Pain Points?</div>
+                        <div class="flex justify-center"><div class="w-1 h-8 bg-gray-400"></div></div>
+                        <div class="grid grid-cols-2 gap-4 text-center text-sm">
+                            <div><p class="font-bold mb-2">High Depth</p><div class="flowchart-node border-gray-600 bg-gray-200">DISCOVERY WORKSHOP</div></div>
+                            <div><p class="font-bold mb-2">High Efficiency</p><div class="flowchart-node border-gray-600 bg-gray-200">PRIORITIZATION WORKSHOP</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Methodologies -->
+        <section class="max-w-6xl mx-auto mb-16">
+             <h2 class="text-3xl font-bold text-center text-[#0044cc] mb-4">Methodologies & Structure</h2>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mb-8">
+                Different goals require different levels of structure. Fluid, divergent workshops are best for idea generation, while highly structured workshops are ideal for making concrete decisions.
+            </p>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                 <h3 class="text-xl font-bold text-center mb-4">Workshop Structure Spectrum</h3>
+                <div class="chart-container h-96 md:h-[450px]">
+                    <canvas id="structureChart"></canvas>
+                </div>
+                 <p class="text-center text-sm text-gray-500 mt-4">This chart visualizes the typical structure level for common workshop types. Fluid workshops encourage open brainstorming, while structured workshops guide participants toward a specific, defined output.</p>
+            </div>
+        </section>
+
+        <!-- Section 6: Measuring Success -->
+        <section class="max-w-6xl mx-auto">
+             <h2 class="text-3xl font-bold text-center text-[#0044cc] mb-4">Measuring Success: Core Competencies</h2>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mb-8">
+                Mastery of these five core competencies is the ultimate goal of our training, enabling anyone at Scurri to facilitate workshops that drive results.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 text-center">
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <div class="chart-container h-48 max-h-48 mx-auto"><canvas id="donut1"></canvas></div>
+                    <h4 class="font-bold mt-2">Plan & Prepare</h4>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <div class="chart-container h-48 max-h-48 mx-auto"><canvas id="donut2"></canvas></div>
+                    <h4 class="font-bold mt-2">Master Foundational Skills</h4>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <div class="chart-container h-48 max-h-48 mx-auto"><canvas id="donut3"></canvas></div>
+                    <h4 class="font-bold mt-2">Select & Use Key Tools</h4>
+                </div>
+                 <div class="bg-white p-4 rounded-lg shadow-md">
+                    <div class="chart-container h-48 max-h-48 mx-auto"><canvas id="donut4"></canvas></div>
+                    <h4 class="font-bold mt-2">Align with Goals</h4>
+                </div>
+                 <div class="bg-white p-4 rounded-lg shadow-md">
+                    <div class="chart-container h-48 max-h-48 mx-auto"><canvas id="donut5"></canvas></div>
+                    <h4 class="font-bold mt-2">Collaborate Effectively</h4>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-6 bg-gray-100 mt-12">
+        <p class="text-gray-500">Scurri Learning & Development Initiative</p>
+    </footer>
+
+    <script>
+        const processLabels = (labels) => {
+            const charLimit = 16;
+            return labels.map(label => {
+                if (typeof label === 'string' && label.length > charLimit) {
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+                    words.forEach(word => {
+                        if ((currentLine + ' ' + word).trim().length > charLimit) {
+                            lines.push(currentLine.trim());
+                            currentLine = word;
+                        } else {
+                            currentLine = (currentLine + ' ' + word).trim();
+                        }
+                    });
+                    if (currentLine) {
+                        lines.push(currentLine.trim());
+                    }
+                    return lines;
+                }
+                return label;
+            });
+        };
+
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        function createStructureChart() {
+            const ctx = document.getElementById('structureChart').getContext('2d');
+            const rawLabels = ['Ideation Workshop', 'Discovery Workshop', 'Prioritization Workshop', 'Prototyping Workshop', 'Decision Workshop', 'API/Feature Demo Workshop', 'Scope Alignment Workshop'];
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: processLabels(rawLabels),
+                    datasets: [{
+                        label: 'Structure Level (1=Fluid, 10=Structured)',
+                        data: [2, 3, 5, 7, 8, 9, 10],
+                        backgroundColor: ['#99bbff', '#99bbff', '#6699ff', '#6699ff', '#3377ff', '#0055ff', '#0044cc'],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 10,
+                            title: {
+                                display: true,
+                                text: 'Fluid <-----------> Structured'
+                            }
+                        },
+                        y: {
+                           ticks: {
+                                autoSkip: false
+                           }
+                        }
+                    },
+                    ...tooltipTitleCallback,
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        function createDonutChart(elementId, label, dataValue) {
+            const ctx = document.getElementById(elementId).getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: [label, 'Remaining'],
+                    datasets: [{
+                        data: [dataValue, 100 - dataValue],
+                        backgroundColor: ['#0055ff', '#ccddff'],
+                        hoverOffset: 4,
+                        borderColor: '#ffffff',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                           enabled: false
+                        }
+                    }
+                }
+            });
+        }
+       
+        window.onload = function() {
+            createStructureChart();
+            createDonutChart('donut1', 'Plan & Prepare', 85);
+            createDonutChart('donut2', 'Master Foundational Skills', 70);
+            createDonutChart('donut3', 'Select & Use Key Tools', 90);
+            createDonutChart('donut4', 'Align with Goals', 75);
+            createDonutChart('donut5', 'Collaborate Effectively', 80);
+        };
+    </script>
+
+</body>
+</html>

@@ -1,2 +1,0 @@
-# infographic-ciaran
-ciaran infographic
